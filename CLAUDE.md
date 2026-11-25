@@ -53,7 +53,7 @@ Pontos que exigem ler vários arquivos para entender:
 
 ## Fluxo de desenvolvimento com specs
 
-Features são descritas como specs em Markdown e implementadas pelo agente: `docs/API_PROMPT.md` é o template; `tasks/NN.md` são as tarefas. As tasks `01`–`07` estão implementadas. Falta a `08` (rota de IA `src/routes/ai.ts`), que precisa escolher o provedor, instalar o AI SDK e configurar uma chave, além de um use case `ListWorkoutPlans` que ainda não existe. A lógica compartilhada de streak e consistência fica em `src/usecases/helpers/workout-consistency.ts`. Os dados de treino ficam como campos opcionais em `User`, e `bodyFatPercentage` é `Float` (1 = 100%). Ao implementar, siga a ordem schema → erro → use case → rota.
+Features são descritas como specs em Markdown e implementadas pelo agente: `docs/API_PROMPT.md` é o template; `tasks/NN.md` são as tarefas. As tasks `01`–`08` estão implementadas. A `08` é o chat `POST /ai` (`src/routes/ai.ts`), com AI SDK v6 + OpenAI `gpt-4o-mini` (chave em `OPENAI_API_KEY`); as tools chamam os use cases, inclusive `ListWorkoutPlans`. A lógica compartilhada de streak e consistência fica em `src/usecases/helpers/workout-consistency.ts`. Os dados de treino ficam como campos opcionais em `User`, e `bodyFatPercentage` é `Float` (1 = 100%). Ao implementar, siga a ordem schema → erro → use case → rota.
 
 ## Divergências conhecidas
 

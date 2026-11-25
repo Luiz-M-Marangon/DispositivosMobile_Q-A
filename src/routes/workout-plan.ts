@@ -2,10 +2,12 @@ import { fromNodeHeaders } from "better-auth/node";
 import { FastifyInstance } from "fastify";
 import { ZodTypeProvider } from "fastify-type-provider-zod";
 
-import { InvalidSessionCompletionError } from "../errors/index.js";
-import { NotFoundError } from "../errors/index.js";
-import { SessionAlreadyStartedError } from "../errors/index.js";
-import { WorkoutPlanNotActiveError } from "../errors/index.js";
+import {
+  InvalidSessionCompletionError,
+  NotFoundError,
+  SessionAlreadyStartedError,
+  WorkoutPlanNotActiveError,
+} from "../errors/index.js";
 import { auth } from "../lib/auth.js";
 import {
   ErrorSchema,

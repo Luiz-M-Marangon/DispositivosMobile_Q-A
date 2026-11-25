@@ -43,7 +43,7 @@ export const WorkoutSessionParamsSchema = WorkoutDayParamsSchema.extend({
 });
 
 export const WorkoutSessionResponseSchema = z.object({
-  id: z.string().uuid(),
+  userWorkoutSessionId: z.uuid(),
 });
 
 export const UpdateWorkoutSessionSchema = z.object({
@@ -169,4 +169,58 @@ export const StatsResponseSchema = z.object({
   completedWorkoutsCount: z.number(),
   conclusionRate: z.number(),
   totalTimeInSeconds: z.number(),
+});
+
+// As mensagens são validadas no formato UIMessage pelo AI SDK (validateUIMessages)
+export const AiChatBodySchema = z.object({
+  messages: z.array(z.unknown()).min(1),
+});
+
+// A resposta é um Response de streaming, enviado pelo Fastify sem passar pelo
+// serializer; o schema serve para tipagem e documentação.
+export const AiChatResponseSchema = z
+  .unknown()
+  .describe("UI message stream do AI SDK (Server-Sent Events)");
+
+// Schema da tool createWorkoutPlan. Diferente do WorkoutDaySchema, aceita
+// duração 0 (dias de descanso) e exige os 7 dias da semana, um de cada.
+export const AiWorkoutPlanSchema = z.object({
+  name: z.string().trim().min(1).describe("Nome do plano de treino"),
+  workoutDays: z
+    .array(
+      z.object({
+        name: z
+          .string()
+          .trim()
+          .min(1)
+          .describe(
+            'Nome descritivo do dia, ex: "Superior A - Peito e Costas" ou "Descanso"',
+          ),
+        weekDay: z.enum(WeekDay),
+        isRest: z.boolean(),
+        estimatedDurationInSeconds: z
+          .int()
+          .min(0)
+          .describe("Duração estimada em segundos; 0 em dias de descanso"),
+        coverImageUrl: z
+          .url()
+          .describe("Imagem de capa do dia, escolhida da lista do prompt"),
+        exercises: z
+          .array(
+            z.object({
+              order: z.int().min(0),
+              name: z.string().trim().min(1),
+              sets: z.int().min(1),
+              reps: z.int().min(1),
+              restTimeInSeconds: z.int().min(1),
+            }),
+          )
+          .describe("Lista vazia em dias de descanso"),
+      }),
+    )
+    .length(7)
+    .refine(
+      (days) => new Set(days.map((day) => day.weekDay)).size === 7,
+      "O plano deve ter exatamente um dia para cada dia da semana",
+    ),
 });

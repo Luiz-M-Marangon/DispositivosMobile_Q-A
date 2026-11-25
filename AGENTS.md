@@ -25,6 +25,7 @@ API REST de treinos construída com **Fastify 5**, **TypeScript**, **Prisma 7** 
 | Banco        | PostgreSQL 16, Prisma 7.4, `@prisma/adapter-pg` (connection pool)        |
 | Autenticação | Better-Auth com login Google (email/senha **não** está habilitado), adaptador Prisma, plugin `openAPI` |
 | Documentação | Scalar em `/docs`, Swagger JSON em `/swagger.json`                        |
+| IA           | Vercel AI SDK v6 (`ai`) + `@ai-sdk/openai`, modelo `gpt-4o-mini`          |
 
 ---
 
@@ -77,6 +78,7 @@ O arquivo `.env` fica na raiz do projeto e não é versionado. Variáveis:
 | `BETTER_AUTH_URL`      | URL base da API (`http://localhost:3000`), também usada como origem confiável |
 | `GOOGLE_CLIENT_ID`     | OAuth do Google (pode ficar vazio; sem ele não há login real)    |
 | `GOOGLE_CLIENT_SECRET` | OAuth do Google (pode ficar vazio)                               |
+| `OPENAI_API_KEY`       | Chave da OpenAI, usada pelo chat `POST /ai` (sem ela só o chat falha) |
 
 ### Bancos de dados nesta máquina
 
@@ -153,6 +155,7 @@ O container é compartilhado com essa outra cópia (mesmo nome de projeto Compos
 | `WorkoutPlanNotActiveError`     | 400    | `WORKOUT_PLAN_NOT_ACTIVE`    |
 | `InvalidSessionCompletionError` | 400    | `INVALID_SESSION_COMPLETION` |
 | `SessionAlreadyStartedError`    | 409    | `SESSION_ALREADY_STARTED`    |
+| (mensagens inválidas em `/ai`)  | 400    | `INVALID_MESSAGES`           |
 | (qualquer outro)                | 500    | `INTERNAL_SERVER_ERROR`      |
 
 ### Nomenclatura
@@ -183,12 +186,13 @@ O container é compartilhado com essa outra cópia (mesmo nome de projeto Compos
 
 ## Estado do Projeto
 
-- **Implementado:** as tasks `01`–`07` de `tasks/`, mais `PUT /me` e a validação de que `completedAt` não pode ser anterior a `startedAt`. A lista de endpoints está no `README.md`.
-- **Pendente:** a task `08` (chat com IA em `src/routes/ai.ts`). Ela depende de o usuário escolher o provedor (OpenAI ou Google), instalar o AI SDK e configurar uma chave de API, além de criar o use case `ListWorkoutPlans`.
+- **Implementado:** as tasks `01`–`08` de `tasks/`, mais `PUT /me` e a validação de que `completedAt` não pode ser anterior a `startedAt`. A lista de endpoints está no `README.md`.
+- **Chat com IA (task 08):** `POST /ai` em `src/routes/ai.ts` usa OpenAI `gpt-4o-mini` e responde com o UI message stream do AI SDK (para o `useChat` do front). As tools chamam os use cases com o `userId` da sessão. A tool `createWorkoutPlan` usa `AiWorkoutPlanSchema`, que exige os 7 dias da semana e aceita duração 0 em dias de descanso. O nome do usuário não é salvo pela IA: ele vem da conta Google.
 - **Regras de negócio que não estão nas specs:**
   - **Streak:** conta para trás a partir da data de referência (`date` na home; o menor entre `to` e hoje no stats). Dias fora do plano ativo não quebram a sequência; dias do plano sem sessão concluída quebram, inclusive descanso. O dia de referência ainda não concluído não quebra.
+  - **Iniciar sessão (task 01):** o 409 só acontece se o dia já tiver uma sessão em andamento (`completedAt` nulo). Sessões concluídas não bloqueiam, porque o dia do plano se repete toda semana. A posse do plano é checada antes de `isActive`, então o plano inativo de outro usuário retorna 404.
   - **Home:** sem plano ativo, retorna 404. `todayWorkoutDay` é opcional.
-  - **Stats:** `from > to` retorna 400.
+  - **Stats:** `from > to` retorna 400. O streak só considera as sessões do período, então não conta dias antes de `from` (na home ele usa todo o histórico). Sem plano ativo, todos os dias da semana contam para a sequência.
   - **Dados de treino:** ficam em campos opcionais de `User`, e `bodyFatPercentage` é `Float` (1 = 100%). `GET /me` retorna `null` enquanto algum campo estiver vazio.
 - **Testes:** não há testes automatizados. Valide com `pnpm exec tsc --noEmit`, `pnpm lint` e chamadas reais à API no banco dev.
 - **Auditoria de ambiente:** siga `Prompt-verificacao-projeto.md`, inclusive a tabela de desvios aprovados.

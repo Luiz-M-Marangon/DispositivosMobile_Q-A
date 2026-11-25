@@ -12,6 +12,7 @@ API REST do **FIT.AI**, um gestor de planos de treino. Ela permite criar planos 
 | Autenticação | Better Auth (login com Google) |
 | Documentação | OpenAPI (`@fastify/swagger`) + Scalar |
 | Datas | dayjs (UTC) |
+| IA | Vercel AI SDK v6 + OpenAI (`gpt-4o-mini`) |
 
 ## Pré-requisitos
 
@@ -39,10 +40,12 @@ BETTER_AUTH_SECRET=<valor aleatório>
 BETTER_AUTH_URL=http://localhost:3000
 GOOGLE_CLIENT_ID=
 GOOGLE_CLIENT_SECRET=
+OPENAI_API_KEY=
 ```
 
 - Gere o `BETTER_AUTH_SECRET` com `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`.
 - O login usa o Google. Crie um OAuth Client do tipo *Web application* no Google Cloud com o redirect URI `http://localhost:3000/api/auth/callback/google` e preencha `GOOGLE_CLIENT_ID` e `GOOGLE_CLIENT_SECRET`. Sem eles a API sobe normalmente, mas não é possível fazer login.
+- O chat `POST /ai` usa a OpenAI. Crie uma chave em https://platform.openai.com/api-keys e preencha `OPENAI_API_KEY`. Sem ela a API sobe, mas o chat falha.
 
 ## Comandos
 
@@ -74,6 +77,7 @@ A documentação interativa fica em **http://localhost:3000/docs**. Ela reúne o
 | `GET` | `/stats?from=YYYY-MM-DD&to=YYYY-MM-DD` | Estatísticas do período: consistência, streak, taxa de conclusão e tempo total |
 | `GET` | `/me` | Dados de treino do usuário (`null` se ainda não cadastrados) |
 | `PUT` | `/me` | Cria ou atualiza os dados de treino (peso, altura, idade, % de gordura) |
+| `POST` | `/ai` | Chat com o personal trainer virtual (streaming no formato do `useChat` do AI SDK) |
 | `GET/POST` | `/api/auth/*` | Rotas do Better Auth |
 
 Erros seguem o formato `{ "error": string, "code": string }`. Recursos de outro usuário retornam 404.
@@ -92,8 +96,7 @@ As convenções obrigatórias do projeto estão em [`.claude/rules/`](.claude/ru
 
 ## Status
 
-- As tasks `01` a `07` de [`tasks/`](tasks/) estão implementadas.
-- A task `08` (chat com IA, um personal trainer virtual em `/ai`) ainda está pendente.
+- As tasks `01` a `08` de [`tasks/`](tasks/) estão implementadas, inclusive o chat com IA em `/ai`.
 
 ## Documentação de apoio
 
