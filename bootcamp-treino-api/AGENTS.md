@@ -72,10 +72,11 @@ O arquivo `.env` fica na raiz do projeto e não é versionado. Variáveis:
 
 | Variável               | Descrição                                                        |
 | ---------------------- | ---------------------------------------------------------------- |
-| `PORT`                 | Porta do servidor (padrão: `3000`)                               |
+| `PORT`                 | Porta do servidor (padrão: `8080`; o front usa a `3000`)         |
 | `DATABASE_URL`         | String de conexão PostgreSQL                                     |
 | `BETTER_AUTH_SECRET`   | String aleatória para o Better-Auth                              |
-| `BETTER_AUTH_URL`      | URL base da API (`http://localhost:3000`), também usada como origem confiável |
+| `BETTER_AUTH_URL`      | URL base da API (`http://localhost:8080`), também usada no servidor do Swagger |
+| `WEB_APP_BASE_URL`     | Origem do front (`http://localhost:3000`): CORS e `trustedOrigins` do Better-Auth |
 | `GOOGLE_CLIENT_ID`     | OAuth do Google (pode ficar vazio; sem ele não há login real)    |
 | `GOOGLE_CLIENT_SECRET` | OAuth do Google (pode ficar vazio)                               |
 | `OPENAI_API_KEY`       | Chave da OpenAI, usada pelo chat `POST /ai` (sem ela só o chat falha) |

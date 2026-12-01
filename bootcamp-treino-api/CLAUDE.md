@@ -57,6 +57,6 @@ Features são descritas como specs em Markdown e implementadas pelo agente: `doc
 
 ## Divergências conhecidas
 
-- Porta: o código usa `PORT` com fallback `3000`, e CORS / servidor OpenAPI estão fixos em `http://localhost:3000`; `general.md` menciona 4949 e o guia de setup menciona 8080 (API) com o front em 3000. Confie no código e pergunte antes de mudar.
+- Porta: a API roda na `8080` (`PORT`, fallback `8080`), e o front Next.js na `3000`. O servidor OpenAPI usa `BETTER_AUTH_URL`; o CORS e o `trustedOrigins` do Better-Auth usam `WEB_APP_BASE_URL`. `general.md` ainda menciona 4949 e o `Configuracao_...` usa 3000: confie no código.
 - Nome do banco: o `DATABASE_URL` em `Configuracao_...` aponta para `bootcamp-treinos-db`; o correto (usado no `.env`) é `bootcamp-treinos-api`.
 - `src/schemas/index.ts` ainda usa `z.string().url()` / `.uuid()`; a regra pede validadores nativos do Zod v4 (`z.url()`, `z.uuid()`) em código novo.

@@ -28,23 +28,24 @@ docker compose up -d          # sobe o PostgreSQL 16 na porta 5432
 # crie o arquivo .env (veja abaixo)
 pnpm exec prisma generate     # gera o Prisma Client em src/generated/prisma
 pnpm exec prisma db push      # cria as tabelas a partir do schema
-pnpm dev                      # servidor com hot-reload em http://localhost:3000
+pnpm dev                      # servidor com hot-reload em http://localhost:8080
 ```
 
 ### Variáveis de ambiente (`.env`)
 
 ```env
-PORT=3000
-DATABASE_URL="postgresql://postgres:password@localhost:5432/bootcamp-treinos-api"
+PORT=8080
+DATABASE_URL="postgresql://postgres:password@localhost:5432/bootcamp-treinos-api-dev"
 BETTER_AUTH_SECRET=<valor aleatório>
-BETTER_AUTH_URL=http://localhost:3000
+BETTER_AUTH_URL=http://localhost:8080
+WEB_APP_BASE_URL=http://localhost:3000
 GOOGLE_CLIENT_ID=
 GOOGLE_CLIENT_SECRET=
 OPENAI_API_KEY=
 ```
 
 - Gere o `BETTER_AUTH_SECRET` com `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`.
-- O login usa o Google. Crie um OAuth Client do tipo *Web application* no Google Cloud com o redirect URI `http://localhost:3000/api/auth/callback/google` e preencha `GOOGLE_CLIENT_ID` e `GOOGLE_CLIENT_SECRET`. Sem eles a API sobe normalmente, mas não é possível fazer login.
+- O login usa o Google. Crie um OAuth Client do tipo *Web application* no Google Cloud com a origem `http://localhost:8080` e o redirect URI `http://localhost:8080/api/auth/callback/google` e preencha `GOOGLE_CLIENT_ID` e `GOOGLE_CLIENT_SECRET`. Sem eles a API sobe normalmente, mas não é possível fazer login.
 - O chat `POST /ai` usa a OpenAI. Crie uma chave em https://platform.openai.com/api-keys e preencha `OPENAI_API_KEY`. Sem ela a API sobe, mas o chat falha.
 
 ## Comandos
@@ -64,7 +65,7 @@ O projeto ainda não tem testes automatizados.
 
 ## Endpoints
 
-A documentação interativa fica em **http://localhost:3000/docs**. Ela reúne o OpenAPI da API (`/swagger.json`) e o do Better Auth. Todas as rotas abaixo, exceto as de documentação e autenticação, exigem uma sessão autenticada.
+A documentação interativa fica em **http://localhost:8080/docs**. O front-end (`bootcamp-treinos-front`, Next.js) roda em `http://localhost:3000`, que é a origem liberada no CORS e no Better-Auth (`WEB_APP_BASE_URL`). Ela reúne o OpenAPI da API (`/swagger.json`) e o do Better Auth. Todas as rotas abaixo, exceto as de documentação e autenticação, exigem uma sessão autenticada.
 
 | Método | Rota | Descrição |
 | --- | --- | --- |

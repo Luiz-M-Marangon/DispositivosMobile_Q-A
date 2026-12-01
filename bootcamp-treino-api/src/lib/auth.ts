@@ -1,28 +1,22 @@
-//import { PrismaPg } from "@prisma/adapter-pg";
 import { betterAuth } from "better-auth";
 import { prismaAdapter } from "better-auth/adapters/prisma";
-import {openAPI} from "better-auth/plugins";
+import { openAPI } from "better-auth/plugins";
 
-//import { PrismaClient } from "../generated/prisma/client.js";
 import { prisma } from "./db.js";
-/*
-const prisma = new PrismaClient({
-    adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL})
+import { env } from "./env.js";
 
-});
-*/
 export const auth = betterAuth({
-    baseURL: process.env.BETTER_AUTH_URL, 
-    trustedOrigins: [process.env.WEB_APP_BASE_URL as string],
-    socialProviders: {
-      google: {
-          prompt: "select_account",
-          clientId: process.env.GOOGLE_CLIENT_ID as string, 
-          clientSecret: process.env.GOOGLE_CLIENT_SECRET as string, 
-      }, 
-   },
-    database: prismaAdapter(prisma, {
-      provider: "postgresql",
-    }),
-    plugins: [openAPI()],
-  });
+  baseURL: env.API_BASE_URL, // http://localhost:8080
+  trustedOrigins: [env.WEB_APP_BASE_URL], // http://localhost:3000
+  socialProviders: {
+    google: {
+      prompt: "select_account", // sempre pergunta qual conta usar
+      clientId: env.GOOGLE_CLIENT_ID,
+      clientSecret: env.GOOGLE_CLIENT_SECRET,
+    },
+  },
+  database: prismaAdapter(prisma, {
+    provider: "postgresql",
+  }),
+  plugins: [openAPI()],
+});
