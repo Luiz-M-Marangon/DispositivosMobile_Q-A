@@ -1,4 +1,4 @@
-import { openai } from "@ai-sdk/openai";
+import { groq } from "@ai-sdk/groq"
 import {
   convertToModelMessages,
   safeValidateUIMessages,
@@ -144,7 +144,7 @@ export const aiRoutes = async (app: FastifyInstance) => {
         };
 
         const result = streamText({
-          model: openai("gpt-4o-mini"),
+          model: groq("openai/gpt-oss-120b"),
           system: SYSTEM_PROMPT,
           messages: await convertToModelMessages(validation.data),
           tools,
