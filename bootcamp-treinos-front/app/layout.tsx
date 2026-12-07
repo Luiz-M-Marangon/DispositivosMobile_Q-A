@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import { Anton, Inter, Inter_Tight } from "next/font/google";
+import { NuqsAdapter } from "nuqs/adapters/next/app";
+import { Suspense } from "react";
+import { Chat } from "./_components/chat";
 import "./globals.css";
 
 const interTight = Inter_Tight({
@@ -33,7 +36,12 @@ export default function RootLayout({
       <body
         className={`${interTight.variable} ${inter.variable} ${anton.variable} font-sans antialiased`}
       >
-        {children}
+        <NuqsAdapter>
+          {children}
+          <Suspense>
+            <Chat />
+          </Suspense>
+        </NuqsAdapter>
       </body>
     </html>
   );

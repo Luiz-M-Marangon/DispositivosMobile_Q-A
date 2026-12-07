@@ -1,14 +1,8 @@
-import {
-  Calendar,
-  ChartNoAxesColumn,
-  House,
-  Sparkles,
-  UserRound,
-} from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Calendar, ChartNoAxesColumn, House, UserRound } from "lucide-react";
 import { getHomeData } from "../_lib/api/fetch-generated";
 import { getTodayDate } from "../_lib/today";
 import { BottomNavItem } from "./bottom-nav-item";
+import { ChatOpenButton } from "./chat-open-button";
 
 export type BottomNavSection = "home" | "calendar" | "stats" | "profile";
 
@@ -39,12 +33,7 @@ export async function BottomNav({ activeSection }: BottomNavProps) {
         }
         isActive={activeSection === "calendar"}
       />
-      <Button
-        aria-label="Abrir chat"
-        className="size-14 rounded-full [&_svg:not([class*='size-'])]:size-6"
-      >
-        <Sparkles />
-      </Button>
+      <ChatOpenButton />
       <BottomNavItem
         icon={ChartNoAxesColumn}
         label="Estatísticas"

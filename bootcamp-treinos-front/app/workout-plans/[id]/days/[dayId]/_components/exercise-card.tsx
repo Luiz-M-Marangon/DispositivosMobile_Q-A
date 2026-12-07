@@ -1,7 +1,7 @@
-import { CircleQuestionMark, Zap } from "lucide-react";
+import { Zap } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import { GetWorkoutDay200ExercisesItem } from "@/app/_lib/api/fetch-generated";
+import { ExerciseHelpButton } from "./exercise-help-button";
 
 interface ExerciseCardProps {
   exercise: GetWorkoutDay200ExercisesItem;
@@ -17,14 +17,7 @@ export function ExerciseCard({ exercise }: ExerciseCardProps) {
         <h3 className="text-base leading-[1.4] font-semibold text-foreground">
           {exercise.name}
         </h3>
-        <Button
-          variant="ghost"
-          size="icon"
-          aria-label={`Dúvidas sobre ${exercise.name}`}
-          className="size-5 text-muted-foreground [&_svg:not([class*='size-'])]:size-5"
-        >
-          <CircleQuestionMark />
-        </Button>
+        <ExerciseHelpButton exerciseName={exercise.name} />
       </div>
       <div className="flex items-start gap-1.5">
         <Badge className={chipClassName}>{exercise.sets} séries</Badge>
