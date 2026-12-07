@@ -7,7 +7,7 @@ import { getStats } from "../_lib/api/fetch-generated";
 import { formatDurationInHoursAndMinutes } from "../_lib/format-duration";
 import { requireSession } from "../_lib/require-session";
 import { ConsistencyHeatmap } from "./_components/consistency-heatmap";
-import { StatCard } from "./_components/stat-card";
+import { StatCard } from "../_components/stat-card";
 import { StreakBanner } from "./_components/streak-banner";
 
 export default async function StatsPage() {

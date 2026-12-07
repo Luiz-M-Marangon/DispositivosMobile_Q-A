@@ -54,6 +54,7 @@ export async function BottomNav({ activeSection }: BottomNavProps) {
       <BottomNavItem
         icon={UserRound}
         label="Perfil"
+        href="/profile"
         isActive={activeSection === "profile"}
       />
     </nav>
