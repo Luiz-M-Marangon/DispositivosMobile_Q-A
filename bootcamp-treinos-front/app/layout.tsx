@@ -1,9 +1,15 @@
 import type { Metadata } from "next";
-import { Inter, Inter_Tight } from "next/font/google";
+import { Anton, Inter, Inter_Tight } from "next/font/google";
 import "./globals.css";
 
 const interTight = Inter_Tight({
   variable: "--font-inter-tight",
+  subsets: ["latin"],
+});
+
+const anton = Anton({
+  variable: "--font-anton",
+  weight: "400",
   subsets: ["latin"],
 });
 
@@ -25,7 +31,7 @@ export default function RootLayout({
   return (
     <html lang="pt-BR">
       <body
-        className={`${interTight.variable} ${inter.variable} font-sans antialiased`}
+        className={`${interTight.variable} ${inter.variable} ${anton.variable} font-sans antialiased`}
       >
         {children}
       </body>
