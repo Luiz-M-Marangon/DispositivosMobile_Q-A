@@ -37,7 +37,7 @@ export function ChatPanel({
   const router = useRouter();
   const sentInitialMessageRef = useRef<string | null>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
-  const { messages, sendMessage, status } = useChat({
+  const { messages, sendMessage, status, error } = useChat({
     transport: new DefaultChatTransport({
       api: `${process.env.NEXT_PUBLIC_API_URL}/ai`,
       credentials: "include",
@@ -86,6 +86,11 @@ export function ChatPanel({
           />
         ))}
         {status === "submitted" && <ChatMessage role="assistant" text="..." />}
+        {error && (
+          <p className="px-5 pt-3 text-sm text-destructive">
+            Não consegui responder agora. Tente novamente em instantes.
+          </p>
+        )}
         <div ref={messagesEndRef} />
       </div>
       {hasSuggestions && messages.length === 0 && (
