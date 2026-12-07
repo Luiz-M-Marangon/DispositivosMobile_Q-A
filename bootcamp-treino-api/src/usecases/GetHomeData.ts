@@ -1,6 +1,5 @@
 import dayjs from "dayjs";
 
-import { NotFoundError } from "../errors/index.js";
 import { WeekDay } from "../generated/prisma/enums.js";
 import { prisma } from "../lib/db.js";
 import {
@@ -17,7 +16,7 @@ interface InputDto {
 }
 
 interface OutputDto {
-  activeWorkoutPlanId: string;
+  activeWorkoutPlanId?: string;
   todayWorkoutDay?: {
     workoutPlanId: string;
     id: string;
@@ -46,10 +45,6 @@ export class GetHomeData {
         },
       },
     });
-
-    if (!activeWorkoutPlan) {
-      throw new NotFoundError("Active workout plan not found");
-    }
 
     const userSessionsFilter = {
       workoutDay: { workoutPlan: { userId: dto.userId } },
@@ -85,12 +80,12 @@ export class GetHomeData {
       }),
     );
 
-    const todayWorkoutDay = activeWorkoutPlan.workoutDays.find(
+    const todayWorkoutDay = activeWorkoutPlan?.workoutDays.find(
       (day) => day.weekDay === getWeekDay(date),
     );
 
     return {
-      activeWorkoutPlanId: activeWorkoutPlan.id,
+      activeWorkoutPlanId: activeWorkoutPlan?.id,
       todayWorkoutDay: todayWorkoutDay && {
         workoutPlanId: todayWorkoutDay.workoutPlanId,
         id: todayWorkoutDay.id,
@@ -106,7 +101,7 @@ export class GetHomeData {
           completedSessions.map((session) => formatDay(session.startedAt)),
         ),
         planWeekDays: new Set(
-          activeWorkoutPlan.workoutDays.map((day) => day.weekDay),
+          (activeWorkoutPlan?.workoutDays ?? []).map((day) => day.weekDay),
         ),
         referenceDate: date,
       }),
