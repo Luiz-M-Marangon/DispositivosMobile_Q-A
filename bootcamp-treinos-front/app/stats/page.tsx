@@ -5,13 +5,13 @@ import { BottomNav } from "../_components/bottom-nav";
 import { SectionHeader } from "../_components/section-header";
 import { getStats } from "../_lib/api/fetch-generated";
 import { formatDurationInHoursAndMinutes } from "../_lib/format-duration";
-import { requireSession } from "../_lib/require-session";
+import { requireOnboardedUser } from "../_lib/require-onboarded-user";
 import { ConsistencyHeatmap } from "./_components/consistency-heatmap";
 import { StatCard } from "../_components/stat-card";
 import { StreakBanner } from "./_components/streak-banner";
 
 export default async function StatsPage() {
-  await requireSession();
+  await requireOnboardedUser();
   const from = dayjs()
     .subtract(2, "month")
     .startOf("month")

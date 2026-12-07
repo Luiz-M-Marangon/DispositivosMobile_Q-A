@@ -4,9 +4,10 @@ import { cn } from "@/lib/utils";
 interface ChatMessageProps {
   role: "user" | "assistant";
   text: string;
+  className?: string;
 }
 
-export function ChatMessage({ role, text }: ChatMessageProps) {
+export function ChatMessage({ role, text, className }: ChatMessageProps) {
   const isUser = role === "user";
 
   return (
@@ -14,6 +15,7 @@ export function ChatMessage({ role, text }: ChatMessageProps) {
       className={cn(
         "flex w-full flex-col pt-5",
         isUser ? "items-end pr-5 pl-[60px]" : "items-start pr-[60px] pl-5",
+        className,
       )}
     >
       <div

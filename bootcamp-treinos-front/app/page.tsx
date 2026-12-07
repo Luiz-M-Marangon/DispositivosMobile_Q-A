@@ -8,11 +8,11 @@ import { SectionHeader } from "./_components/section-header";
 import { StreakBadge } from "./_components/streak-badge";
 import { WorkoutDayCard } from "./_components/workout-day-card";
 import { getHomeData } from "./_lib/api/fetch-generated";
-import { requireSession } from "./_lib/require-session";
+import { requireOnboardedUser } from "./_lib/require-onboarded-user";
 import { getTodayDate } from "./_lib/today";
 
 export default async function Home() {
-  const session = await requireSession();
+  const session = await requireOnboardedUser();
   const today = getTodayDate();
   const homeData = await getHomeData(today);
 

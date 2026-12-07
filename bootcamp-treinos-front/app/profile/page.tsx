@@ -3,12 +3,12 @@ import { AppHeader } from "../_components/app-header";
 import { BottomNav } from "../_components/bottom-nav";
 import { StatCard } from "../_components/stat-card";
 import { getUserTrainData } from "../_lib/api/fetch-generated";
-import { requireSession } from "../_lib/require-session";
+import { requireOnboardedUser } from "../_lib/require-onboarded-user";
 import { SignOutButton } from "./_components/sign-out-button";
 import { UserSummary } from "./_components/user-summary";
 
 export default async function ProfilePage() {
-  const session = await requireSession();
+  const session = await requireOnboardedUser();
   const trainDataResponse = await getUserTrainData();
   const trainData =
     trainDataResponse.status === 200 ? trainDataResponse.data : null;

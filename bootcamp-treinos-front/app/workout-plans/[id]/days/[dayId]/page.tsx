@@ -4,7 +4,7 @@ import { PageTopBar } from "@/app/_components/page-top-bar";
 import { RestDayCard } from "@/app/_components/rest-day-card";
 import { WorkoutDayCard } from "@/app/_components/workout-day-card";
 import { getWorkoutDay } from "@/app/_lib/api/fetch-generated";
-import { requireSession } from "@/app/_lib/require-session";
+import { requireOnboardedUser } from "@/app/_lib/require-onboarded-user";
 import { isToday, WEEK_DAY_LABELS } from "@/app/_lib/week-day";
 import { CompleteWorkoutButton } from "./_components/complete-workout-button";
 import { CompletedWorkoutButton } from "./_components/completed-workout-button";
@@ -16,7 +16,7 @@ interface WorkoutDayPageProps {
 }
 
 export default async function WorkoutDayPage({ params }: WorkoutDayPageProps) {
-  await requireSession();
+  await requireOnboardedUser();
   const { id: workoutPlanId, dayId: workoutDayId } = await params;
   const workoutDayData = await getWorkoutDay(workoutPlanId, workoutDayId);
 

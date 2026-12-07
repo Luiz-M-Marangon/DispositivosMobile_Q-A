@@ -1,11 +1,13 @@
 import { Sparkles, X } from "lucide-react";
+import { ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 
 interface ChatHeaderProps {
   onClose?: () => void;
+  action?: ReactNode;
 }
 
-export function ChatHeader({ onClose }: ChatHeaderProps) {
+export function ChatHeader({ onClose, action }: ChatHeaderProps) {
   return (
     <div className="flex w-full items-center justify-between border-b border-border p-5">
       <div className="flex items-center gap-2">
@@ -22,6 +24,7 @@ export function ChatHeader({ onClose }: ChatHeaderProps) {
           </div>
         </div>
       </div>
+      {action}
       {onClose && (
         <Button
           variant="ghost"

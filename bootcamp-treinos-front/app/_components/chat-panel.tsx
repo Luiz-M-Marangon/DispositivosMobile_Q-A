@@ -3,26 +3,36 @@
 import { useChat } from "@ai-sdk/react";
 import { DefaultChatTransport } from "ai";
 import { useRouter } from "next/navigation";
-import { useEffect, useRef } from "react";
+import { ReactNode, useEffect, useRef } from "react";
+import { cn } from "@/lib/utils";
 import { getMessageText } from "../_lib/get-message-text";
 import { ChatHeader } from "./chat-header";
 import { ChatInputForm } from "./chat-input-form";
 import { ChatMessage } from "./chat-message";
 import { ChatSuggestions } from "./chat-suggestions";
 
-const WELCOME_MESSAGE =
-  "Olá! Sou sua IA personal. Como posso ajudar com seu treino hoje?";
+const DEFAULT_WELCOME_MESSAGES = [
+  "Olá! Sou sua IA personal. Como posso ajudar com seu treino hoje?",
+];
 
 interface ChatPanelProps {
   initialMessage?: string | null;
   onInitialMessageSent?: () => void;
   onClose?: () => void;
+  headerAction?: ReactNode;
+  welcomeMessages?: string[];
+  hasSuggestions?: boolean;
+  className?: string;
 }
 
 export function ChatPanel({
   initialMessage,
   onInitialMessageSent,
   onClose,
+  headerAction,
+  welcomeMessages = DEFAULT_WELCOME_MESSAGES,
+  hasSuggestions = true,
+  className,
 }: ChatPanelProps) {
   const router = useRouter();
   const sentInitialMessageRef = useRef<string | null>(null);
@@ -52,10 +62,22 @@ export function ChatPanel({
   }, [messages]);
 
   return (
-    <div className="flex h-full w-full flex-col overflow-hidden rounded-[20px] bg-background">
-      <ChatHeader onClose={onClose} />
+    <div
+      className={cn(
+        "flex h-full w-full flex-col overflow-hidden rounded-[20px] bg-background",
+        className,
+      )}
+    >
+      <ChatHeader onClose={onClose} action={headerAction} />
       <div className="flex flex-1 flex-col overflow-y-auto pb-5">
-        <ChatMessage role="assistant" text={WELCOME_MESSAGE} />
+        {welcomeMessages.map((welcomeMessage, index) => (
+          <ChatMessage
+            key={welcomeMessage}
+            role="assistant"
+            text={welcomeMessage}
+            className={cn(index > 0 && "pt-3")}
+          />
+        ))}
         {messages.map((message) => (
           <ChatMessage
             key={message.id}
@@ -66,7 +88,9 @@ export function ChatPanel({
         {status === "submitted" && <ChatMessage role="assistant" text="..." />}
         <div ref={messagesEndRef} />
       </div>
-      {messages.length === 0 && <ChatSuggestions onSelect={handleSend} />}
+      {hasSuggestions && messages.length === 0 && (
+        <ChatSuggestions onSelect={handleSend} />
+      )}
       <ChatInputForm isDisabled={isBusy} onSubmit={handleSend} />
     </div>
   );

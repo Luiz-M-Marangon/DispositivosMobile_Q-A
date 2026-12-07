@@ -6,7 +6,7 @@ import { PageBanner } from "@/app/_components/page-banner";
 import { RestDayCard } from "@/app/_components/rest-day-card";
 import { WorkoutDayCard } from "@/app/_components/workout-day-card";
 import { getWorkoutPlan } from "@/app/_lib/api/fetch-generated";
-import { requireSession } from "@/app/_lib/require-session";
+import { requireOnboardedUser } from "@/app/_lib/require-onboarded-user";
 import { sortByWeekDay } from "@/app/_lib/week-day";
 
 interface WorkoutPlanPageProps {
@@ -16,7 +16,7 @@ interface WorkoutPlanPageProps {
 export default async function WorkoutPlanPage({
   params,
 }: WorkoutPlanPageProps) {
-  await requireSession();
+  await requireOnboardedUser();
   const { id: workoutPlanId } = await params;
   const workoutPlanData = await getWorkoutPlan(workoutPlanId);
 
