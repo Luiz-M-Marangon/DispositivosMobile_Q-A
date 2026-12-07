@@ -48,6 +48,7 @@ export async function BottomNav({ activeSection }: BottomNavProps) {
       <BottomNavItem
         icon={ChartNoAxesColumn}
         label="Estatísticas"
+        href="/stats"
         isActive={activeSection === "stats"}
       />
       <BottomNavItem
