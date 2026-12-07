@@ -1,3 +1,4 @@
+import dayjs from "dayjs";
 import { GetWorkoutDay200WeekDay } from "./api/fetch-generated";
 
 type WeekDay = GetWorkoutDay200WeekDay;
@@ -13,3 +14,17 @@ export const WEEK_DAY_LABELS: Record<WeekDay, string> = {
 };
 
 export const WEEK_DAY_INITIALS = ["D", "S", "T", "Q", "Q", "S", "S"];
+
+const WEEK_DAYS_BY_INDEX: WeekDay[] = [
+  "SUNDAY",
+  "MONDAY",
+  "TUESDAY",
+  "WEDNESDAY",
+  "THURSDAY",
+  "FRIDAY",
+  "SATURDAY",
+];
+
+export function isToday(weekDay: WeekDay) {
+  return WEEK_DAYS_BY_INDEX[dayjs().day()] === weekDay;
+}

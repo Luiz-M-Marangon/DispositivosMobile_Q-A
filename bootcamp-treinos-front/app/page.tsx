@@ -77,7 +77,10 @@ export default async function Home() {
           <RestDayCard weekDay={todayWorkoutDay.weekDay} />
         )}
         {todayWorkoutDay && !todayWorkoutDay.isRest && (
-          <WorkoutDayCard workoutDay={todayWorkoutDay} />
+          <WorkoutDayCard
+            workoutDay={todayWorkoutDay}
+            href={todayWorkoutDayHref}
+          />
         )}
         {!todayWorkoutDay && (
           <p className="text-sm text-muted-foreground">
