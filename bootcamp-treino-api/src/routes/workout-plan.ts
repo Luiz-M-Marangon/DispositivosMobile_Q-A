@@ -33,6 +33,7 @@ export const workoutPlanRoutes = async (app: FastifyInstance) => {
     url: "/",
     schema: {
       tags: ["Workout Plan"],
+      operationId: "createWorkoutPlan",
       summary: "Create a workout plan",
       body: WorkoutPlanSchema.omit({ id: true }),
       response: {
@@ -82,6 +83,7 @@ export const workoutPlanRoutes = async (app: FastifyInstance) => {
     url: "/:workoutPlanId/days/:workoutDayId/sessions",
     schema: {
       tags: ["Workout Plan"],
+      operationId: "startWorkoutSession",
       summary: "Start a workout session",
       params: WorkoutDayParamsSchema,
       response: {
@@ -144,6 +146,7 @@ export const workoutPlanRoutes = async (app: FastifyInstance) => {
     url: "/:workoutPlanId/days/:workoutDayId/sessions/:sessionId",
     schema: {
       tags: ["Workout Plan"],
+      operationId: "updateWorkoutSession",
       summary: "Update a workout session",
       params: WorkoutSessionParamsSchema,
       body: UpdateWorkoutSessionSchema,
@@ -202,6 +205,7 @@ export const workoutPlanRoutes = async (app: FastifyInstance) => {
     url: "/:workoutPlanId",
     schema: {
       tags: ["Workout Plan"],
+      operationId: "getWorkoutPlan",
       summary: "Get a workout plan with its days",
       params: WorkoutPlanParamsSchema,
       response: {
@@ -250,6 +254,7 @@ export const workoutPlanRoutes = async (app: FastifyInstance) => {
     url: "/:workoutPlanId/days/:workoutDayId",
     schema: {
       tags: ["Workout Plan"],
+      operationId: "getWorkoutDay",
       summary: "Get a workout day with its exercises and sessions",
       params: WorkoutDayParamsSchema,
       response: {

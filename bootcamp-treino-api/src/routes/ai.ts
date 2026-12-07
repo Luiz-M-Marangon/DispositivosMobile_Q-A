@@ -80,6 +80,7 @@ export const aiRoutes = async (app: FastifyInstance) => {
     url: "/",
     schema: {
       tags: ["AI"],
+      operationId: "chatWithAi",
       summary: "Chat with the virtual personal trainer (UI message stream)",
       body: AiChatBodySchema,
       response: {
