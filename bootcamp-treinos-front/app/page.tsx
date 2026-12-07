@@ -1,7 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { BottomNav } from "./_components/bottom-nav";
+import { PageBanner } from "./_components/page-banner";
 import { ConsistencyTracker } from "./_components/consistency-tracker";
 import { RestDayCard } from "./_components/rest-day-card";
 import { SectionHeader } from "./_components/section-header";
@@ -28,45 +28,36 @@ export default async function Home() {
 
   return (
     <main className="flex min-h-svh flex-col items-center bg-background pb-28">
-      <section className="relative flex h-[296px] w-full flex-col items-start justify-between overflow-hidden rounded-b-[20px] px-5 pt-5 pb-10">
-        <div className="absolute inset-x-0 top-[-64.07%] h-[184.2%]">
-          <Image
-            src="/images/home-banner.jpg"
-            alt=""
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover"
-          />
+      <PageBanner
+        imageSrc="/images/home-banner.jpg"
+        imageWrapperClassName="inset-x-0 top-[-64.07%] bottom-auto h-[184.2%]"
+        overlayClassName="bg-[linear-gradient(242.47deg,transparent_34.457%,var(--foreground)_100%)]"
+      >
+        <div className="flex flex-col items-start gap-1.5">
+          <h1 className="text-2xl leading-[1.05] font-semibold text-background">
+            Olá, {firstName}
+          </h1>
+          <p className="text-sm leading-[1.15] text-background/70">
+            Bora treinar hoje?
+          </p>
         </div>
-        <div className="absolute inset-0 bg-[linear-gradient(242.47deg,transparent_34.457%,var(--foreground)_100%)]" />
-        <span className="relative font-anton text-[22px] leading-[1.15] text-background uppercase">
-          Fit.ai
-        </span>
-        <div className="relative flex w-full items-end justify-between">
-          <div className="flex flex-col items-start gap-1.5">
-            <h1 className="text-2xl leading-[1.05] font-semibold text-background">
-              Olá, {firstName}
-            </h1>
-            <p className="text-sm leading-[1.15] text-background/70">
-              Bora treinar hoje?
-            </p>
-          </div>
-          {todayWorkoutDayHref && (
-            <Button
-              asChild
-              className="h-auto rounded-full px-4 py-2 text-sm leading-none font-semibold"
-            >
-              <Link href={todayWorkoutDayHref}>Bora!</Link>
-            </Button>
-          )}
-        </div>
-      </section>
+        {todayWorkoutDayHref && (
+          <Button
+            asChild
+            className="h-auto rounded-full px-4 py-2 text-sm leading-none font-semibold"
+          >
+            <Link href={todayWorkoutDayHref}>Bora!</Link>
+          </Button>
+        )}
+      </PageBanner>
 
       <section className="flex w-full flex-col gap-3 px-5 pt-5">
         <SectionHeader title="Consistência" actionLabel="Ver histórico" />
         <div className="flex w-full items-center gap-3">
-          <ConsistencyTracker consistencyByDay={consistencyByDay} today={today} />
+          <ConsistencyTracker
+            consistencyByDay={consistencyByDay}
+            today={today}
+          />
           <StreakBadge workoutStreak={workoutStreak} />
         </div>
       </section>
